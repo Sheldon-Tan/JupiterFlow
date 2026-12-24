@@ -1,11 +1,11 @@
-# 木星 4K 动态壁纸 · 在 Windows 桌面看大红斑转过来
+# JupiterFlow · Windows 木星 4K 动态壁纸
 
 <p align="center">
-  <a href="https://github.com/Sheldon-Tan/jupiter-wallpaper/tree/master/scripts"><img alt="desktop · Windows" src="https://img.shields.io/badge/desktop-Windows-0078D4"></a>
-  <a href="https://github.com/Sheldon-Tan/jupiter-wallpaper/blob/master/js/scene.js"><img alt="WebGL · 2" src="https://img.shields.io/badge/WebGL-2-A45223"></a>
-  <a href="https://github.com/Sheldon-Tan/jupiter-wallpaper/blob/master/js/atmosphere.js"><img alt="shaders · GLSL" src="https://img.shields.io/badge/shaders-GLSL-8656BE"></a>
+  <a href="https://github.com/Sheldon-Tan/JupiterFlow/tree/master/scripts"><img alt="desktop · Windows" src="https://img.shields.io/badge/desktop-Windows-0078D4"></a>
+  <a href="https://github.com/Sheldon-Tan/JupiterFlow/blob/master/js/scene.js"><img alt="WebGL · 2" src="https://img.shields.io/badge/WebGL-2-A45223"></a>
+  <a href="https://github.com/Sheldon-Tan/JupiterFlow/blob/master/js/atmosphere.js"><img alt="shaders · GLSL" src="https://img.shields.io/badge/shaders-GLSL-8656BE"></a>
   <a href="https://science.nasa.gov/photojournal/cassinis-best-maps-of-jupiter-cylindrical-map/"><img alt="maps · NASA" src="https://img.shields.io/badge/maps-NASA-1356A2"></a>
-  <a href="https://github.com/Sheldon-Tan/jupiter-wallpaper"><img alt="Repository size" src="https://img.shields.io/github/repo-size/Sheldon-Tan/jupiter-wallpaper"></a>
+  <a href="https://github.com/Sheldon-Tan/JupiterFlow"><img alt="Repository size" src="https://img.shields.io/github/repo-size/Sheldon-Tan/JupiterFlow"></a>
 </p>
 
 [English](README.md) · **简体中文**
@@ -23,11 +23,11 @@
 
 准备 Windows、支持 WebGL 2 的 Chrome 或 Edge，以及能用 `python` 命令启动的 Python 3.12。仓库不含贴图，即使只用默认的卡西尼地图，转换脚本也需要同时读取卡西尼和哈勃两份 TIFF。
 
-在 PowerShell 中运行以下命令。如果已[下载 ZIP](https://github.com/Sheldon-Tan/jupiter-wallpaper/archive/refs/heads/master.zip)，请在解压后的项目目录打开 PowerShell，从第三行开始。
+在 PowerShell 中运行以下命令。如果已[下载 ZIP](https://github.com/Sheldon-Tan/JupiterFlow/archive/refs/heads/master.zip)，请在解压后的项目目录打开 PowerShell，从第三行开始。
 
 ```powershell
-git clone https://github.com/Sheldon-Tan/jupiter-wallpaper.git
-Set-Location jupiter-wallpaper
+git clone https://github.com/Sheldon-Tan/JupiterFlow.git
+Set-Location JupiterFlow
 python -m pip install Pillow numpy
 New-Item -ItemType Directory -Force .\assets | Out-Null
 Invoke-WebRequest 'https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia07/pia07782/PIA07782.tif' -OutFile '.\assets\PIA07782_Cassini.tif'
@@ -90,7 +90,7 @@ python .\python\prepare_textures.py
 ### 目录结构
 
 ```text
-jupiter-wallpaper/
+JupiterFlow/
 ├─ index.html             页面骨架：canvas、两行文字、按依赖顺序加载 6 个脚本
 ├─ README.md              本文件
 ├─ css/

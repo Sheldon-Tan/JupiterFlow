@@ -1,11 +1,11 @@
-# Jupiter Wallpaper · A rotating planet on your Windows desktop
+# JupiterFlow · A live Jupiter wallpaper for Windows
 
 <p align="center">
-  <a href="https://github.com/Sheldon-Tan/jupiter-wallpaper/tree/master/scripts"><img alt="desktop · Windows" src="https://img.shields.io/badge/desktop-Windows-0078D4"></a>
-  <a href="https://github.com/Sheldon-Tan/jupiter-wallpaper/blob/master/js/scene.js"><img alt="WebGL · 2" src="https://img.shields.io/badge/WebGL-2-A45223"></a>
-  <a href="https://github.com/Sheldon-Tan/jupiter-wallpaper/blob/master/js/atmosphere.js"><img alt="shaders · GLSL" src="https://img.shields.io/badge/shaders-GLSL-8656BE"></a>
+  <a href="https://github.com/Sheldon-Tan/JupiterFlow/tree/master/scripts"><img alt="desktop · Windows" src="https://img.shields.io/badge/desktop-Windows-0078D4"></a>
+  <a href="https://github.com/Sheldon-Tan/JupiterFlow/blob/master/js/scene.js"><img alt="WebGL · 2" src="https://img.shields.io/badge/WebGL-2-A45223"></a>
+  <a href="https://github.com/Sheldon-Tan/JupiterFlow/blob/master/js/atmosphere.js"><img alt="shaders · GLSL" src="https://img.shields.io/badge/shaders-GLSL-8656BE"></a>
   <a href="https://science.nasa.gov/photojournal/cassinis-best-maps-of-jupiter-cylindrical-map/"><img alt="maps · NASA" src="https://img.shields.io/badge/maps-NASA-1356A2"></a>
-  <a href="https://github.com/Sheldon-Tan/jupiter-wallpaper"><img alt="Repository size" src="https://img.shields.io/github/repo-size/Sheldon-Tan/jupiter-wallpaper"></a>
+  <a href="https://github.com/Sheldon-Tan/JupiterFlow"><img alt="Repository size" src="https://img.shields.io/github/repo-size/Sheldon-Tan/JupiterFlow"></a>
 </p>
 
 **English** · [简体中文](README.zh-CN.md)
@@ -23,11 +23,11 @@ Watch the Great Red Spot drift behind your icons. WebGL 2 wraps NASA imagery aro
 
 You need **Windows**, Chrome or Edge with WebGL 2, and Python 3.12 available as `python`. The repository excludes the source maps. The texture converter expects **both** Cassini and Hubble, even when you only plan to use one.
 
-In PowerShell, prepare the maps once. If you [downloaded the ZIP](https://github.com/Sheldon-Tan/jupiter-wallpaper/archive/refs/heads/master.zip), extract it, open PowerShell in the project folder and skip the first two lines.
+In PowerShell, prepare the maps once. If you [downloaded the ZIP](https://github.com/Sheldon-Tan/JupiterFlow/archive/refs/heads/master.zip), extract it, open PowerShell in the project folder and skip the first two lines.
 
 ```powershell
-git clone https://github.com/Sheldon-Tan/jupiter-wallpaper.git
-Set-Location jupiter-wallpaper
+git clone https://github.com/Sheldon-Tan/JupiterFlow.git
+Set-Location JupiterFlow
 python -m pip install Pillow numpy
 New-Item -ItemType Directory -Force .\assets | Out-Null
 Invoke-WebRequest 'https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia07/pia07782/PIA07782.tif' -OutFile '.\assets\PIA07782_Cassini.tif'
@@ -78,4 +78,4 @@ This is a visualization of Jupiter’s winds. The imagery dates from different m
 - [Cassini, 2000](https://science.nasa.gov/photojournal/cassinis-best-maps-of-jupiter-cylindrical-map/) · NASA/JPL/Cassini. [Hubble, 2015](https://svs.gsfc.nasa.gov/12021/) · NASA Goddard / STScI. The converter blends the edges of these two maps to soften the seam.
 - [Cassini + Juno composite](https://www.planetary.org/space-images/merged-cassini-and-juno) · NASA / JPL-Caltech / SSI / Southwest Research Institute / Malin Space Science Systems / ASI / INAF / JIRAM / Björn Jónsson. Resized for playback under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
-If the preview says “Start the wallpaper first”, launch the desktop host before opening it. For [other issues](https://github.com/Sheldon-Tan/jupiter-wallpaper/issues/new), include the selected map, Windows version and browser.
+If the preview says “Start the wallpaper first”, launch the desktop host before opening it. For [other issues](https://github.com/Sheldon-Tan/JupiterFlow/issues/new), include the selected map, Windows version and browser.
