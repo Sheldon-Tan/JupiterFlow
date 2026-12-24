@@ -1,3 +1,3 @@
 @echo off
 cd /d "%~dp0.."
-python "python\wallpaper_host.py" merged
+call Start.cmd merged

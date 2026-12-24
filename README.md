@@ -6,6 +6,7 @@
   <a href="https://github.com/Sheldon-Tan/JupiterFlow/blob/master/js/atmosphere.js"><img alt="shaders · GLSL" src="https://img.shields.io/badge/shaders-GLSL-8656BE"></a>
   <a href="https://science.nasa.gov/photojournal/cassinis-best-maps-of-jupiter-cylindrical-map/"><img alt="maps · NASA" src="https://img.shields.io/badge/maps-NASA-1356A2"></a>
   <a href="https://github.com/Sheldon-Tan/JupiterFlow"><img alt="Repository size" src="https://img.shields.io/github/repo-size/Sheldon-Tan/JupiterFlow"></a>
+  <a href="https://github.com/Sheldon-Tan/JupiterFlow/blob/master/LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/Sheldon-Tan/JupiterFlow"></a>
 </p>
 
 **English** · [简体中文](README.zh-CN.md)
@@ -16,52 +17,42 @@ Watch the Great Red Spot drift behind your icons. WebGL 2 wraps NASA imagery aro
 
 <p align="center">
   <img width="315" src="previews/demo_live_weather.gif" alt="Jupiter with animated cloud bands and the Great Red Spot">
-  <br><sub>Early eight-frame preview. The current shader and playback speed differ.</sub>
+  <br><sub>Current WebGL 2 shader · NASA/JPL/Cassini · 120 frames, one rotation in 10 seconds (accelerated)</sub>
 </p>
 
 ## Quick start
 
-You need **Windows**, Chrome or Edge with WebGL 2, and Python 3.12 available as `python`. The repository excludes the source maps. The texture converter expects **both** Cassini and Hubble, even when you only plan to use one.
+1. Use **Windows**, Chrome or Edge with WebGL 2, and [Python 3.10+](https://www.python.org/downloads/windows/) with the `py` launcher or `python` on PATH.
+2. **[Download the ZIP](https://github.com/Sheldon-Tan/JupiterFlow/archive/refs/heads/master.zip)**, extract it to a writable folder and double-click **`Start.cmd`**.
+3. On first launch, the script downloads the Cassini map (~19 MB), installs Pillow and NumPy into a project-local `.venv`, converts the map and starts the wallpaper. Leave the window open. Later launches reuse the texture and work offline.
 
-In PowerShell, prepare the maps once. If you [downloaded the ZIP](https://github.com/Sheldon-Tan/JupiterFlow/archive/refs/heads/master.zip), extract it, open PowerShell in the project folder and skip the first two lines.
-
-```powershell
-git clone https://github.com/Sheldon-Tan/JupiterFlow.git
-Set-Location JupiterFlow
-python -m pip install Pillow numpy
-New-Item -ItemType Directory -Force .\assets | Out-Null
-Invoke-WebRequest 'https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia07/pia07782/PIA07782.tif' -OutFile '.\assets\PIA07782_Cassini.tif'
-Invoke-WebRequest 'https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012000/a012021/Hubble_Jupiter_color_global_map_2015a.tif' -OutFile '.\assets\Hubble_Jupiter_color_global_map_2015a.tif'
-python .\python\prepare_textures.py
-```
-
-Check for `jupiter_cassini_2000.png` and `jupiter_hubble_2015.png` in `assets/`. Open the [scripts](scripts) folder in Explorer.
-
-1. Double-click **`start_wallpaper.cmd`**. Cassini is the default. One rotation takes 5 minutes 57 seconds.
-2. While the wallpaper is running, open **`preview_rotation.cmd`** for a 30-second rotation in your browser. Press **L** there to compare the cloud effects.
-3. Double-click **`stop_wallpaper.cmd`** to stop the desktop host.
+**To stop**, double-click `scripts\stop_wallpaper.cmd`. One rotation normally takes 5 minutes 57 seconds. While the wallpaper is running, open `scripts\preview_rotation.cmd` to see a 30-second rotation in your browser. Press **L** there to toggle cloud motion.
 
 ## Controls
+
+The files below are in [scripts/](scripts). Each map downloads only when needed.
 
 | Goal | Action |
 | --- | --- |
 | Toggle the atmosphere | **Ctrl+Alt+J** or `toggle_weather.cmd`. The choice is saved for the next launch. |
 | Keep the planet rotating without cloud motion | Stop the wallpaper and run `start_wallpaper_static.cmd`. |
 | Switch to the Hubble map | Stop first, then run `start_wallpaper_hubble.cmd`. |
+| Try the Cassini + Juno composite | Stop first, then run `start_wallpaper_8k.cmd`. The ~100 MB map is resized to 8192 × 4096. |
 | Change speed or scale | Edit `rotation.periodSeconds` or `scene.planetRadius` in [settings.js](js/settings.js), then run `restart_wallpaper.cmd`. |
 | Start after Windows sign-in | `install_autostart.cmd` adds a Startup shortcut script. Use `uninstall_autostart.cmd` to remove it. |
 
 <details>
-<summary>Use the optional Cassini + Juno 8K map</summary>
-
-Download the [composite map](https://www.planetary.org/space-images/merged-cassini-and-juno) into the same project and rebuild the textures.
+<summary>Command-line setup, offline preparation and preview export</summary>
 
 ```powershell
-Invoke-WebRequest 'https://planetary.s3.amazonaws.com/assets/images/5-jupiter/2018/jupiter_map_css_plus_juno_bj.png' -OutFile '.\assets\jupiter_cassini_juno_14400.png'
-python .\python\prepare_textures.py
+git clone https://github.com/Sheldon-Tan/JupiterFlow.git
+Set-Location JupiterFlow
+.\Start.cmd --prepare-only
 ```
 
-The converter resizes the 14400 × 7200 source to 8192 × 4096. Stop the current wallpaper before launching `scripts/start_wallpaper_8k.cmd`.
+`--prepare-only` skips desktop changes. Use `.\Start.cmd hubble --prepare-only` or `.\Start.cmd merged --prepare-only` to prepare an optional map. If a download fails, check your connection and folder permissions. You can also place the original file in `assets/` using the URL and filename in [first_run.py](python/first_run.py). Installing dependencies requires network access or a local package cache.
+
+To reproduce the GIF after preparing Cassini, install FFmpeg on PATH and run `python python\render_gif.py`. The script renders the active WebGL shaders in headless Chromium.
 
 </details>
 
@@ -79,3 +70,7 @@ This is a visualization of Jupiter’s winds. The imagery dates from different m
 - [Cassini + Juno composite](https://www.planetary.org/space-images/merged-cassini-and-juno) · NASA / JPL-Caltech / SSI / Southwest Research Institute / Malin Space Science Systems / ASI / INAF / JIRAM / Björn Jónsson. Resized for playback under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 If the preview says “Start the wallpaper first”, launch the desktop host before opening it. For [other issues](https://github.com/Sheldon-Tan/JupiterFlow/issues/new), include the selected map, Windows version and browser.
+
+## License
+
+The original project code is licensed under the [MIT License](LICENSE). The source maps and their appearance in the preview are subject to the [credits and usage terms above](#maps-and-credits). Third-party dependencies keep their original licenses.

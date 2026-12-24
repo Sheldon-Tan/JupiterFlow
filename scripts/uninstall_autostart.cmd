@@ -1,5 +1,5 @@
 @echo off
 cd /d "%~dp0.."
-python "python\autostart.py" uninstall
+call scripts\run_python.cmd "python\autostart.py" uninstall
 echo.
 pause

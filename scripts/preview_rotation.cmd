@@ -1,3 +1,3 @@
 @echo off
 cd /d "%~dp0.."
-python "python\preview_rotation.py"
+call scripts\run_python.cmd "python\preview_rotation.py"

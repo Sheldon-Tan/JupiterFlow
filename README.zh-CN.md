@@ -6,6 +6,7 @@
   <a href="https://github.com/Sheldon-Tan/JupiterFlow/blob/master/js/atmosphere.js"><img alt="shaders · GLSL" src="https://img.shields.io/badge/shaders-GLSL-8656BE"></a>
   <a href="https://science.nasa.gov/photojournal/cassinis-best-maps-of-jupiter-cylindrical-map/"><img alt="maps · NASA" src="https://img.shields.io/badge/maps-NASA-1356A2"></a>
   <a href="https://github.com/Sheldon-Tan/JupiterFlow"><img alt="Repository size" src="https://img.shields.io/github/repo-size/Sheldon-Tan/JupiterFlow"></a>
+  <a href="https://github.com/Sheldon-Tan/JupiterFlow/blob/master/LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/Sheldon-Tan/JupiterFlow"></a>
 </p>
 
 [English](README.md) · **简体中文**
@@ -15,45 +16,40 @@
 [快速开始](#快速开始) · [开关实时大气](#开关实时大气) · [关键参数在哪里](#关键参数在哪里) · [科学依据与素材](#科学依据与素材)
 
 <p align="center">
-  <img width="315" src="previews/demo_live_weather.gif" alt="木星云带与大红斑的早期动态演示">
-  <br><sub>早期算法的 8 帧演示，当前渲染效果和播放速度有所不同。</sub>
+  <img width="315" src="previews/demo_live_weather.gif" alt="卡西尼观测图渲染的木星云带与大红斑">
+  <br><sub>当前 WebGL 2 着色器渲染 · NASA/JPL/Cassini · 120 帧，10 秒加速自转一周</sub>
 </p>
 
 ## 快速开始
 
-准备 Windows、支持 WebGL 2 的 Chrome 或 Edge，以及能用 `python` 命令启动的 Python 3.12。仓库不含贴图，即使只用默认的卡西尼地图，转换脚本也需要同时读取卡西尼和哈勃两份 TIFF。
+1. 准备 **Windows**、支持 WebGL 2 的 Chrome 或 Edge，以及 [Python 3.10 或更高版本](https://www.python.org/downloads/windows/)。安装 Python 时启用 `py` 启动器或将 `python` 加入 PATH。
+2. **[下载 JupiterFlow ZIP](https://github.com/Sheldon-Tan/JupiterFlow/archive/refs/heads/master.zip)**，解压到可写目录，双击根目录的 **`Start.cmd`**。
+3. 首次运行会下载约 19 MB 的卡西尼地图，在项目的 `.venv` 中安装 Pillow 和 NumPy，生成纹理并启动壁纸。保留窗口，后续启动可复用缓存，离线运行。
 
-在 PowerShell 中运行以下命令。如果已[下载 ZIP](https://github.com/Sheldon-Tan/JupiterFlow/archive/refs/heads/master.zip)，请在解压后的项目目录打开 PowerShell，从第三行开始。
+**停止壁纸**　双击 `scripts\stop_wallpaper.cmd`。默认 5 分 57 秒自转一周。先启动壁纸，再双击 `scripts\preview_rotation.cmd`，可在浏览器中看 30 秒一周的预览。
+
+### 切换地图
+
+先停止当前壁纸，再选择下列入口。每个入口只在缺少对应纹理时准备素材。
+
+| 地图 | 启动方式 | 原图 |
+| --- | --- | --- |
+| 卡西尼 | `Start.cmd` | 3601×1801 |
+| 哈勃 | `scripts\start_wallpaper_hubble.cmd` | 3600×1800 |
+| Cassini + Juno | `scripts\start_wallpaper_8k.cmd` | 约 100 MB，14400×7200，播放时缩至 8192×4096 |
+
+<details>
+<summary>命令行安装、离线准备与重新生成预览</summary>
 
 ```powershell
 git clone https://github.com/Sheldon-Tan/JupiterFlow.git
 Set-Location JupiterFlow
-python -m pip install Pillow numpy
-New-Item -ItemType Directory -Force .\assets | Out-Null
-Invoke-WebRequest 'https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia07/pia07782/PIA07782.tif' -OutFile '.\assets\PIA07782_Cassini.tif'
-Invoke-WebRequest 'https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012000/a012021/Hubble_Jupiter_color_global_map_2015a.tif' -OutFile '.\assets\Hubble_Jupiter_color_global_map_2015a.tif'
-python .\python\prepare_textures.py
+.\Start.cmd --prepare-only
 ```
 
-确认 `assets/` 下出现 `jupiter_cassini_2000.png` 和 `jupiter_hubble_2015.png`，再打开 [scripts](scripts) 文件夹。
+加上 `--prepare-only` 只准备贴图，不改动桌面。用 `.\Start.cmd hubble --prepare-only` 或 `.\Start.cmd merged --prepare-only` 可提前准备其他地图。下载失败时检查网络和写入权限，或按 [first_run.py](python/first_run.py) 中的来源与文件名把原图放进 `assets/` 后重试。首次安装依赖仍需网络或本地软件包缓存。
 
-1. 双击 **`start_wallpaper.cmd`**，默认显示卡西尼版，5 分 57 秒自转一周。
-2. 壁纸运行后双击 **`preview_rotation.cmd`**，在浏览器中看 30 秒一周的加速预览。
-3. 双击 **`stop_wallpaper.cmd`** 停止。更改脚本、参数或贴图后，双击 `restart_wallpaper.cmd` 重启。
-
-切换哈勃版时，先停止壁纸，再双击 `start_wallpaper_hubble.cmd`。
-
-<details>
-<summary>可选的 Cassini + Juno 8K 合成图</summary>
-
-在项目目录下载[合成图](https://www.planetary.org/space-images/merged-cassini-and-juno)，再运行转换脚本。
-
-```powershell
-Invoke-WebRequest 'https://planetary.s3.amazonaws.com/assets/images/5-jupiter/2018/jupiter_map_css_plus_juno_bj.png' -OutFile '.\assets\jupiter_cassini_juno_14400.png'
-python .\python\prepare_textures.py
-```
-
-脚本会把 14400×7200 的原图缩到 8192×4096。停止当前壁纸后双击 `scripts/start_wallpaper_8k.cmd` 启动。
+准备好卡西尼贴图后，安装 FFmpeg 并加入 PATH，运行 `python python\render_gif.py` 可用当前着色器重新生成动图。
 
 </details>
 
@@ -91,6 +87,7 @@ python .\python\prepare_textures.py
 
 ```text
 JupiterFlow/
+├─ Start.cmd              首次准备默认贴图并启动壁纸
 ├─ index.html             页面骨架：canvas、两行文字、按依赖顺序加载 6 个脚本
 ├─ README.md              本文件
 ├─ css/
@@ -108,6 +105,8 @@ JupiterFlow/
 │  ├─ host_server.py      本机 HTTP：页面白名单、计数、播放状态、实时开关
 │  ├─ host_common.py      路径、日志、两份 JSON 状态
 │  ├─ autostart.py        开机自启：写入/删除“启动”文件夹里的一行启动脚本
+│  ├─ first_run.py        下载指定地图、验证文件并准备依赖
+│  ├─ render_gif.py       用当前渲染器导出 README 动图
 │  ├─ prepare_textures.py NASA TIFF → 浏览器可用 PNG
 │  ├─ render_preview.py   无头 Chrome 渲染单帧预览
 │  ├─ preview_rotation.py 打开加速预览窗口
@@ -257,7 +256,7 @@ NASA 的全球图是把木星表面按经纬度展开成一张长方形图片：
 - 自转方向：北方朝上时，云层特征由左向右移动，参考 [NASA/JPL 九帧旋转序列](https://www.jpl.nasa.gov/images/pia02825-nine-frames-as-jupiter-turns/)。
 - 形状：NASA [Jupiter Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html) 的赤道半径 71,492 km、极半径 66,854 km。
 
-卡西尼默认纹理拍于 2000 年、哈勃可选纹理拍于 2015 年；云层和大红斑会随时间变化。开启实时动效（`js/atmosphere.js`）时，球体按统一角速度自转，急流和涡旋让局部采样位置与云纹亮度发生变化。它是根据观测风场设计的视觉示意，不能预测真实木星某一时刻的云形。关闭时只显示刚性自转的原照片。哈勃图的极区缺测，着色器只在极端纬度用最近观测行延伸。太阳照明方向和起始经度是用于壁纸构图的设定，不代表当前时刻的真实木星朝向。14400×7200 是合成图文件尺寸，并不意味着每个区域都含有同等像素级的原始观测细节；以 2560×1440 的屏幕为例，，木星直径约 1000 物理像素，更大的贴图改善会受到显示尺寸限制。
+卡西尼默认纹理拍于 2000 年、哈勃可选纹理拍于 2015 年；云层和大红斑会随时间变化。开启实时动效（`js/atmosphere.js`）时，球体按统一角速度自转，急流和涡旋让局部采样位置与云纹亮度发生变化。它是根据观测风场设计的视觉示意，不能预测真实木星某一时刻的云形。关闭时只显示刚性自转的原照片。哈勃图的极区缺测，着色器只在极端纬度用最近观测行延伸。太阳照明方向和起始经度是用于壁纸构图的设定，不代表当前时刻的真实木星朝向。14400×7200 是合成图文件尺寸，并不意味着每个区域都含有同等像素级的原始观测细节；以 2560×1440 的屏幕为例，木星直径约 1000 物理像素，更大的贴图改善会受到显示尺寸限制。
 
 为了减轻原版卡西尼与哈勃全球贴图的首尾拼接线，它们的播放用 PNG 在左右两侧各 64 像素范围内做了平滑过渡；原始 TIFF 文件保留在 `assets/` 目录。预览 PNG 可由 `python python\render_preview.py cassini`、`python python\render_preview.py hubble` 或 `python python\render_preview.py merged` 重新生成。
 
@@ -269,4 +268,8 @@ NASA 的全球图是把木星表面按经纬度展开成一张长方形图片：
 - 第五个参数是附加查询串，例如 `"turn=0.9912"` 冻结自转角度、`"mark=0.3688,0.3792"` 在贴图坐标处点一个绿点核对涡旋位置。
 - 第六个参数是窗口尺寸，例如 `1600x900`，默认 `3840x2160`。
 
-例如生成一张 1600×900、把大红斑转到正中、示踪层冻结在第 45 秒的图：`python python\render_preview.py cassini 0.36 live 45 "turn=0.9912" 1600x900`。仓库的 GIF 展示早期算法，当前效果以实时渲染为准。
+例如生成一张 1600×900、把大红斑转到正中、示踪层冻结在第 45 秒的图：`python python\render_preview.py cassini 0.36 live 45 "turn=0.9912" 1600x900`。
+
+## 许可证
+
+本项目的原创代码采用 [MIT 许可证](LICENSE)。原始地图以及预览中使用的影像遵循[素材来源与许可](#科学依据与素材)中的要求。第三方依赖沿用原许可。

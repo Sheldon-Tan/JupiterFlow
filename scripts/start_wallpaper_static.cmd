@@ -1,3 +1,3 @@
 @echo off
 cd /d "%~dp0.."
-python "python\wallpaper_host.py" cassini static
+call scripts\run_python.cmd "python\wallpaper_host.py" cassini static
